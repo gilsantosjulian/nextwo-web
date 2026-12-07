@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar Claude gratis: las 7 cosas · _nextwo</title>
+<meta name="description" content="Resumen del video de _nextwo: las 7 cosas que de verdad vas a usar de Claude con el plan gratis, con textos para copiar y pegar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm study sheet for someone starting with Claude
+   IDEA a pocket reference card that comes with the video, kept next to the chat
+   PICTURE a chat box showing the 3-part request, colour-coded, large
+   COLOUR Nextwo system: warm paper ground, ink, steel blue lead, green for free, red for paid
+   TYPE Poppins throughout, weights for hierarchy
+   LAYOUT laptop: title band then picture full width; phone: title, picture, cards stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F4F2ED,#14181E);--ink:light-dark(#1D2530,#ECEAE4);--soft:light-dark(#5A6472,#A9B0BA);--card:light-dark(#FFFFFF,#1D232B);--line:light-dark(#DCD8CE,#2E3640);--blue:light-dark(#346280,#8DB8D6);--blue2:light-dark(#D6E4EE,#22384A);--green:light-dark(#4C8C68,#7FC39B);--green2:light-dark(#E2F0E7,#1E3528);--red:light-dark(#B04840,#E08A82);--red2:light-dark(#F6E3E0,#3A2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:22px 22px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;font-size:15px}
+.brand span{color:var(--blue)}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:700;margin-top:28px;max-width:16ch}
+.hero p.lead{font-size:17px;color:var(--soft);max-width:60ch;margin:14px 0 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.nav a:hover{border-color:var(--blue)}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">_nextwo <span>· recursos del video</span></div>
+      <a href="https://www.youtube.com/@nextwo-lab" style="font-size:14px">Ver el canal en YouTube</a>
+    </div>
+    <h1>Cómo usar Claude gratis: las 7 cosas que vas a usar</h1>
+    <p class="lead">El resumen del video, para tenerlo a mano. Cada parte trae un texto para copiar y pegar en Claude, y dice si funciona con el plan gratis.</p>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#mapa">El mapa</a><a href="#siete">Las 7 cosas</a><a href="#plan">Gratis o pago</a><a href="#fuentes">Fuentes oficiales</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.picture{background:var(--blue);color:#fff}
+.pic{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.chat{background:#fff;color:#1D2530;border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 0 -8px rgba(0,0,0,.18)}
+.chat .bar{display:flex;gap:6px;margin-bottom:16px}.chat .bar i{width:10px;height:10px;border-radius:50%;background:#DCD8CE}
+.msg{font-size:clamp(16px,2vw,19px);line-height:1.55}
+.msg mark{padding:2px 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.m1{background:#D6E4EE;color:#1D2530}.m2{background:#E2F0E7;color:#1D2530}.m3{background:#F3E6C8;color:#1D2530}
+.send{display:flex;justify-content:flex-end;margin-top:16px}.send b{background:#346280;color:#fff;border-radius:999px;padding:8px 16px;font-weight:500;font-size:14px}
+.key h2{font-size:clamp(26px,3.4vw,36px);font-weight:600}
+.key ol{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.key li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.key li span{width:16px;height:16px;border-radius:4px;margin-top:5px}
+.key p{margin:12px 0 0;opacity:.9}
+@media(max-width:700px){.pic{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.mapa{padding-top:0}
+.mm{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto;gap:14px;align-items:center;margin-top:8px}
+.mm .core{grid-column:2 / span 2;grid-row:2;justify-self:center;text-align:center;background:var(--blue);color:#fff;border-radius:22px;padding:18px 26px;box-shadow:0 14px 0 -6px color-mix(in srgb,var(--blue) 35%,transparent)}
+.mm .core b{display:block;font-size:clamp(20px,2.6vw,28px);line-height:1.1}
+.mm .core span{font-size:14px;opacity:.9}
+.mm a.node{position:relative;z-index:1;display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px;line-height:1.25}
+.mm a.node:hover,.mm a.node:focus-visible{border-color:var(--blue);outline:none}
+.mm a.node i{flex:none;font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-size:15px}
+.mm .n1{grid-column:1;grid-row:1}.mm .n2{grid-column:2 / span 2;grid-row:1;justify-self:center}.mm .n3{grid-column:4;grid-row:1}
+.mm .n4{grid-column:1;grid-row:2}.mm .n5{grid-column:4;grid-row:2}
+.mm .n6{grid-column:1 / span 2;grid-row:3;justify-self:center}.mm .n7{grid-column:3 / span 2;grid-row:3;justify-self:center}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.mm svg line{stroke:color-mix(in srgb,var(--blue) 45%,transparent);stroke-width:2;stroke-dasharray:4 5}
+.extra{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.mm{grid-template-columns:minmax(0,1fr)}.mm>*{grid-column:1!important;grid-row:auto!important;justify-self:stretch!important}.mm .core{order:-1}.mm svg{display:none}}
+</style>
+<section class="band mapa" id="mapa" aria-label="Mapa de la guía">
+  <div class="wrap">
+    <h2 class="sec-title" style="margin-bottom:16px">El mapa: 7 cosas para usar Claude bien</h2>
+    <div class="mm" id="mm">
+      <svg aria-hidden="true" id="mmlines"></svg>
+      <div class="core" id="core"><b>Claude gratis</b><span>de buscador a asistente</span></div>
+      <a class="node n1" href="#k1"><i>1</i>Pídele como a una persona</a>
+      <a class="node n2" href="#k2"><i>2</i>Dale tus archivos y fotos</a>
+      <a class="node n3" href="#k3"><i>3</i>Organiza con proyectos</a>
+      <a class="node n4" href="#k4"><i>4</i>Haz que se acuerde de ti</a>
+      <a class="node n5" href="#k5"><i>5</i>Pídele cosas ya hechas</a>
+      <a class="node n6" href="#k6"><i>6</i>Enséñale una vez con skills</a>
+      <a class="node n7" href="#k7"><i>7</i>Conéctalo a tu correo</a>
+    </div>
+    <p class="extra">Toca una para ir directo. Al final: <a href="#plan">qué es gratis y qué es de pago</a>.</p>
+  </div>
+</section>
+<section class="band picture" aria-label="Cómo pedirle las cosas">
+  <div class="wrap pic">
+    <div class="chat" role="img" aria-label="Ejemplo de pedido en tres partes">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="msg"><mark class="m1">Mi arrendador no ha arreglado la calefacción y ya le escribí hace una semana.</mark> <mark class="m2">Quiero que la arregle esta semana.</mark> <mark class="m3">Escríbeme un correo corto, amable pero firme.</mark></div>
+      <div class="send"><b>Enviar</b></div>
+    </div>
+    <div class="key">
+      <h2>Pídele como a una persona que no te conoce</h2>
+      <ol>
+        <li><span style="background:#D6E4EE"></span><div><b>Contexto:</b> qué está pasando.</div></li>
+        <li><span style="background:#E2F0E7"></span><div><b>Qué quieres:</b> el resultado.</div></li>
+        <li><span style="background:#F3E6C8"></span><div><b>Cómo lo quieres:</b> tono, tamaño, formato.</div></li>
+      </ol>
+      <p>Lo que no le dices, lo tiene que adivinar.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec-title{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px;font-weight:600}
+.card h3 small{color:var(--blue);font-weight:600;margin-right:6px}
+.card p{margin:0}
+.card ul{margin:0;padding-left:20px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px}
+.free{background:var(--green2);color:var(--green)}.paid{background:var(--red2);color:var(--red)}
+.copy{margin-top:auto;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.copy code{font:14px/1.5 Poppins,system-ui,sans-serif;overflow-wrap:anywhere}
+.copy button{flex:none;font:500 13px Poppins,system-ui,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 12px;min-height:36px;cursor:pointer}
+.copy button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="siete">
+  <div class="wrap">
+    <h2 class="sec-title">Las 7 cosas, en orden</h2>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.y{color:var(--green);font-weight:600;white-space:nowrap}td.n{color:var(--red);font-weight:600;white-space:nowrap}
+.note{color:var(--soft);font-size:14px;margin-top:12px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 8px}}
+</style>
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2 class="sec-title">¿Qué es gratis y qué es de pago?</h2>
+    <p style="max-width:62ch">Para empezar, el plan gratis alcanza. El de pago suma más uso al día, modelos más potentes y funciones que trabajan solas por ti.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Función</th><th>Gratis</th><th>Pago</th></tr></thead>
+      <tbody id="planrows"></tbody>
+    </table></div>
+    <p class="note">Revisado el 3 de diciembre de 2026 en las páginas oficiales. Los planes pueden cambiar: confirma en claude.com/pricing.</p>
+  </div>
+</section>
+
+<style>
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.src a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}
+.src a b{display:block;color:var(--blue);margin-bottom:4px}
+.src a span{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:760px){.src{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fuentes">
+  <div class="wrap">
+    <h2 class="sec-title">Fuentes oficiales</h2>
+    <p style="max-width:62ch">Todo sale de aquí. Están en inglés; la página del curso tiene opción de español.</p>
+    <div class="src">
+      <a href="https://academy.claude.com/courses/claude-101"><b>Curso Claude 101</b><span>Curso gratis de Anthropic para empezar: 13 lecciones, unas 2,5 horas.</span></a>
+      <a href="https://claude.com/resources/articles/best-practices-for-prompt-engineering"><b>Guía para escribirle a Claude</b><span>Consejos oficiales para pedir mejor, pensados para quien usa la app.</span></a>
+      <a href="https://support.claude.com"><b>Centro de ayuda</b><span>Cómo funciona cada cosa y qué plan la incluye.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Hecho por _nextwo para acompañar el video. No es un video patrocinado ni está afiliado a Anthropic. Claude es una marca de Anthropic.</div>
+</footer>
+
+<script>
+{
+const cards=[
+ {t:"Pídele como a una persona",p:"Dale contexto, di qué quieres y cómo lo quieres. Si no te gusta, no empieces de cero: dile qué cambiar.",l:["Dile el tamaño: \"en tres líneas\" o \"en un párrafo\".","Si te da un dato muy seguro (una fecha, un precio), revísalo y pregúntale de dónde lo sacó.","Si no sabes por dónde empezar, pídele que te haga preguntas primero."],c:"Te voy a contar mi situación. Antes de responder, hazme las preguntas que necesites para ayudarme bien.",f:true},
+ {t:"Dale tus archivos y fotos",p:"Sube una foto, un PDF, un Word o una hoja de cálculo con el botón del signo más, al lado de donde escribes.",l:["Entiende fotos, pero no crea imágenes como ChatGPT.","Si hay plata o algo legal de por medio, revisa lo que te dice."],c:"Te subo el contrato de mi apartamento. Explícame con palabras simples qué pasa si me voy antes de que termine.",f:true},
+ {t:"Organiza todo con proyectos",p:"Un proyecto es como una carpeta: tus chats de un tema, tus archivos y unas instrucciones que Claude sigue siempre ahí adentro.",l:["Menú de la izquierda, Proyectos y \"Nuevo proyecto\", arriba a la derecha.","Ponle a los archivos nombres claros, como \"reserva hotel\" y no \"documento1\".","Gratis: hasta 5 proyectos."],c:"Viajamos dos personas, nos gusta caminar y comer bien, y tenemos un presupuesto medio.",f:true},
+ {t:"Haz que se acuerde de ti",p:"La memoria guarda lo importante de tus conversaciones para el siguiente chat. Si quieres que guarde algo, dile \"acuérdate de esto\".",l:["Configuración, Tu Claude: revisa que esté prendido \"Generar memoria a partir de los chats\". En \"Memoria de Claude\", toca Abrir para ver lo que guardó.","Instrucciones (en Configuración, Tu Claude): lo que quieres que tenga en cuenta en todos tus chats.","Chat incógnito: en un chat nuevo, fuera de un proyecto, el ícono del fantasma. No queda en tu historial ni en la memoria."],c:"Acuérdate de esto: prefiero respuestas cortas y con ejemplos de la vida diaria.",f:true},
+ {t:"Pídele cosas ya hechas",p:"Cuando pides algo más grande, como una tabla o un documento, Claude lo arma en una ventana al lado del chat. Lo puedes descargar como Excel, Word, PowerPoint o PDF.",l:["Pide la cosa terminada: no \"resume mis gastos\", sino \"hazme una hoja con mis gastos\".","Para corregir, díselo con palabras: \"agrégale una columna con la fecha\"."],c:"Hazme una hoja de cálculo con todos los gastos, el total por persona y cuánto le debe cada uno al otro.",f:true},
+ {t:"Enséñale una vez con skills",p:"Una skill es como una receta guardada: le dice a Claude cómo hacer una tarea, y la usa sola cuando hace falta. Ya trae algunas, por ejemplo para Excel, Word y PowerPoint.",l:["El proyecto guarda lo que Claude sabe de un tema; la skill guarda cómo quieres que haga una tarea.","Las encuentras en Configuración, Plugins, pestaña Skills. La que se llama skill-creator te ayuda a crear las tuyas.","Necesita activada la opción de crear y editar archivos (Configuración, Capacidades)."],c:"Quiero crear una skill para mis resúmenes de gastos. Hazme las preguntas que necesites.",f:true},
+ {t:"Conéctalo a tu correo y tu calendario",p:"Un conector es un permiso para que Claude entre a otra app tuya, como Gmail, Google Calendar o Google Drive.",l:["Configuración, Plugins, Explorar plugins: buscas la app y la conectas.","Solo entra a las apps que tú conectas, y lo puedes desconectar cuando quieras.","Antes de mandar un correo, te pide tu aprobación."],c:"¿Qué correos importantes me llegaron esta semana? Y dime si tengo algo el jueves por la tarde.",f:true}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+document.getElementById('cards').innerHTML=cards.map((k,i)=>`<article class="card" id="k${i+1}"><span class="tag ${k.f?'free':'paid'}">${k.f?'Gratis':'Pago'}</span><h3><small>${i+1}.</small>${esc(k.t)}</h3><p>${esc(k.p)}</p><ul>${k.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="copy"><code id="c${i}">${esc(k.c)}</code><button type="button" data-t="c${i}">Copiar</button></div></article>`).join('');
+const plan=[["Chat, fotos y archivos",1,1],["Proyectos","Hasta 5","Ilimitados"],["Memoria",1,1],["Crear tablas, documentos y archivos",1,1],["Skills",1,1],["Conectores (Gmail, Calendar, Drive)",1,1],["Modelos más potentes (Opus)",0,1],["Investigación (informes con muchas fuentes)",0,1],["Claude en Chrome",0,1],["Más uso al día",0,1]];
+const cell=v=>v===1?'<td class="y">Sí</td>':v===0?'<td class="n">No</td>':`<td class="y">${esc(v)}</td>`;
+document.getElementById('planrows').innerHTML=plan.map(r=>`<tr><td>${esc(r[0])}</td>${cell(r[1])}${cell(r[2])}</tr>`).join('');
+const drawLines=()=>{const mm=document.getElementById('mm'),svg=document.getElementById('mmlines');if(!mm||getComputedStyle(svg).display==='none')return;const r=mm.getBoundingClientRect(),c=document.getElementById('core').getBoundingClientRect(),cx=c.left+c.width/2-r.left,cy=c.top+c.height/2-r.top;svg.innerHTML=[...mm.querySelectorAll('a.node')].map(n=>{const b=n.getBoundingClientRect();return `<line x1="${cx}" y1="${cy}" x2="${b.left+b.width/2-r.left}" y2="${b.top+b.height/2-r.top}"/>`}).join('')};
+drawLines();addEventListener('resize',drawLines);document.fonts&&document.fonts.ready.then(drawLines);
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-t]');if(!b)return;const txt=document.getElementById(b.dataset.t).textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado';}catch(err){b.textContent='Selecciona y copia';}setTimeout(()=>{b.textContent='Copiar'},1800);});
+}
+</script>
+</body>
+</html>
