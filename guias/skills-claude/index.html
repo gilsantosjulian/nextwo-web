@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills de Claude: crea la tuya sin saber programar · _nextwo</title>
+<meta name="description" content="Guía del video de _nextwo: qué es una skill de Claude, cómo crear la tuya conversando, cómo probarla y mejorarla, con textos para copiar y pegar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F2ED,#14181E);--ink:light-dark(#1D2530,#ECEAE4);--soft:light-dark(#5A6472,#A9B0BA);--card:light-dark(#FFFFFF,#1D232B);--line:light-dark(#DCD8CE,#2E3640);--blue:light-dark(#346280,#8DB8D6);--blue2:light-dark(#D6E4EE,#22384A);--green:light-dark(#4C8C68,#7FC39B);--green2:light-dark(#E2F0E7,#1E3528);--red:light-dark(#B04840,#E08A82);--red2:light-dark(#F6E3E0,#3A2220)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:22px 22px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;font-size:15px}.brand span{color:var(--blue)}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:700;margin-top:28px;max-width:18ch}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:14px 0 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.nav a:hover{border-color:var(--blue)}
+.sec-title{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+.picture{background:var(--blue);color:#fff}
+.pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.pic h2{font-size:clamp(26px,3.4vw,36px);font-weight:600}
+.pic p{margin:12px 0 0;opacity:.92}
+.recipe{background:#fff;color:#1D2530;border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 0 -8px rgba(0,0,0,.18)}
+.recipe b{display:block;font-size:20px;margin-bottom:8px}
+.recipe ol{margin:0;padding-left:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px;font-weight:600}.card h3 small{color:var(--blue);font-weight:600;margin-right:6px}
+.card p{margin:0}.card ul{margin:0;padding-left:20px}
+.copy{margin-top:auto;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.copy code{font:14px/1.55 Poppins,system-ui,sans-serif;overflow-wrap:anywhere;white-space:pre-line}
+.copy button{flex:none;font:500 13px Poppins,system-ui,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 12px;min-height:36px;cursor:pointer}
+.copy button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wide{grid-column:1 / -1}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);margin-top:22px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td b{color:var(--blue)}
+.note{color:var(--soft);font-size:14px;margin-top:12px}
+.warn{background:var(--red2);color:var(--ink);border-radius:14px;padding:16px 18px;margin-top:18px}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.src a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}
+.src a b{display:block;color:var(--blue);margin-bottom:4px}.src a span{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:760px){.pic,.grid,.src{grid-template-columns:minmax(0,1fr)}th,td{padding:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">_nextwo <span>· recursos del video</span></div>
+      <a href="https://www.youtube.com/@nextwo-lab" style="font-size:14px">Ver el canal en YouTube</a>
+    </div>
+    <h1>Skills de Claude: crea la tuya sin saber programar</h1>
+    <p class="lead">El resumen del video, para tenerlo a mano mientras creas tu primera skill. Trae los textos para copiar y pegar en Claude.</p>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#que">Qué es</a><a href="#crea">Créala</a><a href="#plantilla">Plantilla</a><a href="#prueba">Pruébala</a><a href="#elige">Skill, instrucciones o proyecto</a><a href="#fuentes">Fuentes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band picture" id="que" aria-label="Qué es una skill">
+  <div class="wrap pic">
+    <div>
+      <h2>Una skill es una receta que le das a Claude una sola vez</h2>
+      <p>Le dice cómo hacer una tarea a tu manera. Claude la guarda y la usa solo cuando lo que le pides encaja, sin que tengas que repetirle las reglas cada vez.</p>
+      <p>Claude ya trae algunas, por ejemplo para crear archivos de Excel, Word, PowerPoint y PDF. Las tuyas las creas conversando, sin escribir código.</p>
+    </div>
+    <div class="recipe">
+      <b>Lo que necesitas</b>
+      <ol>
+        <li>Activar "Crear y editar archivos" en Configuración › Capacidades.</li>
+        <li>Saber qué tarea repites y cuáles son tus reglas.</li>
+        <li>Un chat nuevo.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="crea">
+  <div class="wrap">
+    <h2 class="sec-title">Crea tu primera skill en 3 pasos</h2>
+    <div class="grid">
+      <article class="card wide"><h3><small>1.</small>Activa los archivos</h3><p>Configuración › Capacidades › "Crear y editar archivos". Sin esto, Claude no puede guardar la skill.</p></article>
+      <article class="card wide"><h3><small>2.</small>Pídesela con tus reglas</h3><p>Este es el ejemplo del video: una skill que convierte tus fotos en un reel con tu estilo. Cámbiale las reglas por las tuyas.</p>
+        <div class="copy"><code id="c1">Quiero crear una skill que convierta mis fotos en un reel con mi estilo. Mis reglas: video vertical de 1080x1920, las fotos ocupan toda la pantalla, sin franjas negras. Entre 4 y 6 fotos, unos 2 segundos cada una. Un zoom lento en cada foto y un fundido suave entre fotos. Un texto corto por foto, máximo 5 palabras, en letra grande, gruesa y blanca, con una sombra suave, en el centro. La primera foto lleva una frase que dé curiosidad y la última termina con una pregunta. Tono cercano, de tú. Además del video, dame siempre el texto del post para Instagram, una frase de máximo 8 palabras para grabar con mi voz y el tipo de música que le queda.</code><button type="button" data-t="c1">Copiar</button></div>
+      </article>
+      <article class="card wide"><h3><small>3.</small>Responde y guarda</h3><p>Claude te hace preguntas para entender bien lo que quieres. Respóndelas y, cuando te muestre la skill, pulsa "Guardar".</p><ul><li>Si no aparece en tu lista, descarga el archivo y súbelo a mano en Configuración.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plantilla">
+  <div class="wrap">
+    <h2 class="sec-title">Plantilla de reglas para cualquier skill</h2>
+    <p style="max-width:62ch">Llénala con tu tarea y pégala en un chat nuevo después de "Quiero crear una skill que…".</p>
+    <div class="grid">
+      <article class="card wide">
+        <div class="copy"><code id="c2">Qué hace: …
+Cuándo usarla: "Úsala siempre que…"
+Formato del resultado: …
+Estilo y tono: …
+Lo que nunca debe hacer: …</code><button type="button" data-t="c2">Copiar</button></div>
+        <p class="note">La parte de "Cuándo usarla" es la más importante: es lo que Claude lee para decidir si usa tu skill.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prueba">
+  <div class="wrap">
+    <h2 class="sec-title">Pruébala en un chat nuevo y mejórala</h2>
+    <div class="grid">
+      <article class="card"><h3>Pruébala</h3><p>Abre un chat nuevo y pide la tarea sin nombrar la skill. Si Claude la usa, verás que está leyendo un archivo: está abriendo tu skill.</p></article>
+      <article class="card"><h3>Mejórala</h3><p>Si algo no te gusta, díselo con palabras ("los textos más cortos") y pídele que actualice la skill. Luego pulsa "Actualizar".</p><ul><li>Una tarea por skill.</li><li>Prueba de nuevo después de cada cambio.</li></ul></article>
+    </div>
+    <div class="warn"><b>Cuidado:</b> si instalas skills de otras personas, hazlo solo desde fuentes de confianza y revísalas antes, porque pueden traer código.</div>
+  </div>
+</section>
+
+<section class="band" id="elige">
+  <div class="wrap">
+    <h2 class="sec-title">¿Skill, instrucciones o proyecto?</h2>
+    <table>
+      <thead><tr><th>Úsalo para</th><th>Qué guarda</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Skill</b></td><td>Cómo hacer una tarea que repites. Claude la usa solo cuando hace falta.</td><td>Convertir fotos en un reel con tu estilo.</td></tr>
+        <tr><td><b>Instrucciones</b></td><td>Lo que quieres en todas tus conversaciones.</td><td>"Respóndeme corto y con ejemplos."</td></tr>
+        <tr><td><b>Proyecto</b></td><td>Lo que Claude sabe de un tema: tus archivos y chats de ese tema.</td><td>Todo sobre tu viaje o tu negocio.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Para algo que haces una sola vez no hace falta una skill: pídeselo en el chat.</p>
+  </div>
+</section>
+
+<section class="band" id="fuentes">
+  <div class="wrap">
+    <h2 class="sec-title">Sigue aprendiendo</h2>
+    <div class="src">
+      <a href="https://academy.claude.com/courses/claude-101"><b>Curso Claude 101</b><span>Curso gratis de Anthropic. La lección "Working with skills" explica las skills.</span></a>
+      <a href="https://support.claude.com"><b>Centro de ayuda</b><span>Cómo funcionan las skills y qué plan las incluye (en inglés).</span></a>
+      <a href="https://youtu.be/VXjB8epxemw"><b>Video anterior</b><span>Cómo usar Claude gratis: 7 cosas que de verdad vas a usar.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Hecho por _nextwo para acompañar el video. No es un video patrocinado ni está afiliado a Anthropic. Claude es una marca de Anthropic.</div>
+</footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-t]');if(!b)return;const txt=document.getElementById(b.dataset.t).textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado';}catch(err){b.textContent='Selecciona y copia';}setTimeout(()=>{b.textContent='Copiar'},1800);});
+</script>
+</body>
+</html>
